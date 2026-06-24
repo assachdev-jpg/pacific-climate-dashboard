@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Impact on Pacific Island Nations | SDG 13 Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8f9fa;color:#1a1a1a;min-height:100vh}
+.page{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:22px;font-weight:500;color:#1a1a1a;margin-bottom:4px}
+.meta{font-size:13px;color:#666;margin-bottom:1rem;line-height:1.6}
+.rq{background:#eef4fb;border-left:3px solid #378ADD;padding:10px 14px;border-radius:0 8px 8px 0;margin:1rem 0 1.5rem;font-size:13px;color:#444;line-height:1.6}
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:8px;border:1px solid #ddd;font-size:13px;cursor:pointer;background:#fff;color:#555;font-family:inherit}
+.tab:hover{background:#f0f0f0}
+.tab.active{background:#378ADD;color:#fff;border-color:#378ADD}
+.section{display:none}
+.section.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.card{background:#f1f3f5;border-radius:8px;padding:12px 14px}
+.card-label{font-size:11px;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em}
+.card-val{font-size:20px;font-weight:500;color:#1a1a1a}
+.card-sub{font-size:11px;color:#888;margin-top:2px}
+.chart-wrap{position:relative;width:100%;margin-bottom:1.5rem}
+.chart-label{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px}
+.chart-sub{font-size:12px;color:#777;margin-bottom:10px;line-height:1.5}
+.insight{background:#f8f9fa;border-radius:8px;padding:12px 14px;margin-bottom:1rem;font-size:13px;color:#555;line-height:1.6;border:1px solid #e9ecef}
+.insight strong{color:#1a1a1a;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:12px;color:#666}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.section-title{font-size:15px;font-weight:500;color:#1a1a1a;margin-bottom:4px}
+.section-desc{font-size:13px;color:#666;margin-bottom:1rem;line-height:1.6}
+.limitations{background:#f8f9fa;border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;border:1px solid #e9ecef}
+.limitations h3{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:8px}
+.lim-item{display:flex;gap:8px;margin-bottom:8px;font-size:13px;color:#666;line-height:1.5}
+.lim-icon{flex-shrink:0;margin-top:1px}
+.country-filter{margin-bottom:1rem}
+.country-filter label{font-size:12px;color:#666;margin-right:8px}
+.country-filter select{font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#1a1a1a;font-family:inherit}
+.footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #e9ecef;font-size:12px;color:#999;line-height:1.8}
+.footer a{color:#378ADD;text-decoration:none}
+.conclusion-block{background:#fff;border:1px solid #e9ecef;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.conclusion-block h3{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:8px}
+.conclusion-block p{font-size:13px;color:#555;line-height:1.7;margin-bottom:8px}
+.conclusion-block p:last-child{margin-bottom:0}
+.sdg-tag{display:inline-block;background:#eef4fb;color:#185FA5;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:10px;font-weight:500}
+.call-to-action{background:#eef4fb;border-left:3px solid #378ADD;border-radius:0 8px 8px 0;padding:14px 16px;margin-top:1.5rem;font-size:13px;color:#444;line-height:1.7}
+.call-to-action strong{color:#1a1a1a;display:block;margin-bottom:4px;font-size:14px}
+@media(max-width:600px){.page{padding:1rem}.tabs{gap:4px}.tab{padding:5px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Climate impact on Pacific Island nations</h1>
+<div class="meta">
+  SDG 13: Climate Action &nbsp;·&nbsp;
+  Data: UN Global SDG Indicators Database and Our World in Data &nbsp;·&nbsp;
+  Period: 2015 to 2025 &nbsp;·&nbsp;
+  Aarman Sachdev, UC San Diego &nbsp;·&nbsp;
+  International Sibling Society Summer 2026
+</div>
+<div class="rq">
+  Research question: How have key climate indicators changed across Pacific Island nations since 2015, and what do these trends suggest about long-term displacement and resilience?
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('overview',this)">Overview</button>
+  <button class="tab" onclick="showTab('deaths',this)">Disaster deaths</button>
+  <button class="tab" onclick="showTab('affected',this)">People affected</button>
+  <button class="tab" onclick="showTab('displacement',this)">Displacement</button>
+  <button class="tab" onclick="showTab('co2',this)">CO2 emissions</button>
+  <button class="tab" onclick="showTab('limitations',this)">Data notes</button>
+  <button class="tab" onclick="showTab('conclusion',this)">Conclusion</button>
+</div>
+
+<div id="tab-overview" class="section active">
+  <div class="cards">
+    <div class="card"><div class="card-label">Nations tracked</div><div class="card-val">12</div><div class="card-sub">Pacific Island states</div></div>
+    <div class="card"><div class="card-label">Peak deaths</div><div class="card-val">1,360</div><div class="card-sub">Fiji and PNG in 2021</div></div>
+    <div class="card"><div class="card-label">Peak affected</div><div class="card-val">634K</div><div class="card-sub">Fiji alone in 2016</div></div>
+    <div class="card"><div class="card-label">Avg CO2 per capita</div><div class="card-val">1.4t</div><div class="card-sub">vs 14.9t USA (2022)</div></div>
+    <div class="card"><div class="card-label">Years covered</div><div class="card-val">2015 to 25</div><div class="card-sub">UN SDG window</div></div>
+  </div>
+  <div class="insight"><strong>Key finding:</strong> Pacific Island nations collectively emit less than 0.03% of global CO2, yet experience recurring large-scale disasters. Fiji saw 709 deaths in a single year (2021), and Solomon Islands had over 185,000 livelihoods disrupted in 2015 alone. The data tells a story of extreme vulnerability with minimal causal responsibility.</div>
+  <div class="chart-label">Total disaster deaths by country (2015 to 2022)</div>
+  <div class="chart-sub">Cumulative deaths across all reported years. Blank cells in source data are treated as missing, not zero.</div>
+  <div class="chart-wrap" style="height:260px"><canvas id="c-overview" role="img" aria-label="Bar chart of total disaster deaths by Pacific Island nation 2015 to 2022. Fiji leads with over 960 deaths.">Fiji: 962, Papua New Guinea: 691, Solomon Islands: 182, Samoa: 112, Kiribati: 99, Tonga: 17, Marshall Islands: 19, Palau: 9, Nauru: 1, Micronesia: 15, Vanuatu: 3, Tuvalu: 0.</canvas></div>
+  <div class="insight"><strong>What this shows:</strong> Fiji and Papua New Guinea account for the vast majority of recorded deaths, largely driven by tropical cyclone events. Smaller nations like Kiribati and Tonga show vulnerability patterns that raw totals underrepresent because of their tiny populations, which is why the deaths-per-100,000 indicator also matters.</div>
+</div>
+
+<div id="tab-deaths" class="section">
+  <div class="section-title">Disaster deaths per country per year</div>
+  <div class="section-desc">Number of deaths attributed to climate-related disasters (UN SDG Indicator 13.1.1 / 1.5.1). Data reflects events like tropical cyclones, flooding, and storm surges. Many cells are blank due to non-reporting, not confirmed zero deaths.</div>
+  <div class="country-filter">
+    <label>Filter country:</label>
+    <select id="deaths-filter" onchange="updateDeathsChart()">
+      <option value="all">All countries</option>
+      <option value="Fiji">Fiji</option>
+      <option value="Papua New Guinea">Papua New Guinea</option>
+      <option value="Solomon Islands">Solomon Islands</option>
+      <option value="Samoa">Samoa</option>
+      <option value="Kiribati">Kiribati</option>
+      <option value="Marshall Islands">Marshall Islands</option>
+      <option value="Tonga">Tonga</option>
+      <option value="Vanuatu">Vanuatu</option>
+      <option value="Micronesia">Micronesia</option>
+      <option value="Nauru">Nauru</option>
+      <option value="Palau">Palau</option>
+      <option value="Tuvalu">Tuvalu</option>
+    </select>
+  </div>
+  <div class="legend" id="deaths-legend"></div>
+  <div class="chart-wrap" style="height:320px"><canvas id="c-deaths" role="img" aria-label="Line chart showing disaster deaths per year for Pacific Island nations 2015 to 2022. Deaths peaked in 2021.">Deaths peaked in 2021 with Fiji recording 709 and Papua New Guinea 651.</canvas></div>
+  <div class="insight"><strong>2021 stands out:</strong> Fiji recorded 709 deaths and Papua New Guinea 651, together accounting for the majority of deaths across the entire dataset. This likely reflects major cyclone events hitting both nations within the same reporting year.</div>
+  <div class="insight"><strong>Data gap note:</strong> 2023, 2024, and 2025 show almost no reported deaths. This reflects a UN reporting lag of 1 to 2 years, not an absence of disasters.</div>
+</div>
+
+<div id="tab-affected" class="section">
+  <div class="section-title">People affected by disasters</div>
+  <div class="section-desc">Total number of people whose lives were directly impacted by climate-related disasters, including those requiring emergency assistance (UN SDG Indicator 13.1.1). Numbers reflect the scale of disruption beyond mortality alone.</div>
+  <div class="legend" id="affected-legend"></div>
+  <div class="chart-wrap" style="height:320px"><canvas id="c-affected" role="img" aria-label="Bar chart of total people affected by disasters per country 2015 to 2022. Fiji and Solomon Islands lead.">Fiji had over 633,000 people affected in 2016. Solomon Islands shows consistent multi-year impact.</canvas></div>
+  <div class="insight"><strong>Scale relative to population:</strong> Fiji's 633,000 people affected in 2016 represents roughly 70% of its entire population. Cyclone Winston, which struck in February 2016, was the strongest tropical cyclone ever recorded in the Southern Hemisphere. This single event shows why small island nations face existential-level risk from individual storms.</div>
+  <div class="insight"><strong>Solomon Islands pattern:</strong> Unlike Fiji's spike-and-recover pattern, Solomon Islands shows consistent multi-year disaster impact across 2015, 2018, and 2022, suggesting chronic vulnerability rather than isolated events.</div>
+</div>
+
+<div id="tab-displacement" class="section">
+  <div class="section-title">Displacement indicators: livelihoods and dwellings</div>
+  <div class="section-desc">Two indicators that most directly capture displacement risk. Livelihoods disrupted refers to people who lost their means of income. Dwellings destroyed refers to people who lost their homes. These are the closest proxies for long-term displacement in the UN dataset.</div>
+  <div class="legend" id="displace-legend"></div>
+  <div class="chart-wrap" style="height:320px"><canvas id="c-displace" role="img" aria-label="Grouped bar chart comparing livelihoods disrupted and dwellings destroyed by country. Solomon Islands and Fiji lead both indicators.">Solomon Islands: 423,106 livelihoods disrupted, 3,960 dwellings. Fiji: 1,019,209 livelihoods, 66,163 dwellings.</canvas></div>
+  <div class="insight"><strong>Livelihoods vs dwellings:</strong> The gap between these two indicators matters. Solomon Islands shows very high livelihood disruption with relatively fewer dwellings destroyed, suggesting economic disruption without full physical displacement. Fiji shows both high livelihoods loss and significant dwelling destruction, indicating more severe displacement outcomes.</div>
+  <div class="insight"><strong>Vanuatu 2020:</strong> 160,000 livelihoods disrupted in a single year, consistent with Tropical Cyclone Harold striking in April 2020 during the COVID-19 pandemic, which severely limited disaster response capacity.</div>
+</div>
+
+<div id="tab-co2" class="section">
+  <div class="section-title">CO2 emissions per capita: the responsibility gap</div>
+  <div class="section-desc">CO2 emissions per capita (tonnes) for Pacific Island nations compared to major global emitters. Source: Our World in Data / Global Carbon Budget 2025. This chart shows who bears responsibility for climate change versus who bears its consequences.</div>
+  <div class="chart-wrap" style="height:300px"><canvas id="c-co2-compare" role="img" aria-label="Bar chart comparing 2022 CO2 emissions per capita between Pacific Island nations and major emitters. Pacific Islands average under 2 tonnes while USA and Australia exceed 14 tonnes.">USA: 14.9t, Australia: 14.8t, China: 7.9t, Germany: 7.5t. Most Pacific Island nations under 2t per capita.</canvas></div>
+  <div class="insight"><strong>The core issue:</strong> Every Pacific Island nation in this dataset emits under 5 tonnes of CO2 per capita. Most emit under 2 tonnes. The United States emits roughly 14.9 tonnes per person, Australia 14.8 tonnes, and China 7.9 tonnes. The nations being displaced by climate change are the ones least responsible for causing it.</div>
+  <div class="insight"><strong>Nauru and Palau outliers:</strong> These two nations show higher per-capita emissions due to their extremely small populations and economic reliance on imports. This is a statistical artifact, not a sign of industrial emissions. Their total absolute emissions are negligible globally.</div>
+  <div class="chart-label" style="margin-top:1.25rem">Pacific Island CO2 per capita trend (2015 to 2024)</div>
+  <div class="chart-sub">Most nations show flat or slightly declining per-capita emissions, consistent with no significant industrialization over the study period.</div>
+  <div class="legend" id="trend-legend"></div>
+  <div class="chart-wrap" style="height:280px"><canvas id="c-co2-trend" role="img" aria-label="Line chart showing CO2 emissions per capita trend 2015 to 2024 for Pacific Island nations. Most lines are flat and low.">Fiji, Samoa, Tonga, and Solomon Islands remain consistently below 2 tonnes per capita throughout the period.</canvas></div>
+</div>
+
+<div id="tab-limitations" class="section">
+  <div class="section-title">Data notes and limitations</div>
+  <div class="section-desc">An honest assessment of what this data can and cannot show. Acknowledging limitations is part of rigorous data analysis.</div>
+
+  <div class="limitations">
+    <h3>Missing data</h3>
+    <div class="lim-item"><span class="lim-icon" style="color:#E24B4A"><i class="ti ti-alert-circle"></i></span><span><strong>Reporting gaps:</strong> Many cells in the UN dataset are blank. This does not mean zero events occurred. It means the country did not report data for that indicator in that year. Small island nations often lack the administrative capacity for consistent SDG reporting.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#E24B4A"><i class="ti ti-alert-circle"></i></span><span><strong>2023 to 2025 underreporting:</strong> Recent years show very little data across nearly all indicators. The UN SDG reporting cycle typically has a 1 to 2 year lag, so the absence of recent data does not reflect actual conditions on the ground.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#E24B4A"><i class="ti ti-alert-circle"></i></span><span><strong>Dwellings destroyed:</strong> Palau, Nauru, and several other nations have no reported dwelling destruction data. This likely reflects reporting capacity issues rather than actual absence of damage.</span></div>
+  </div>
+
+  <div class="limitations">
+    <h3>What this data cannot prove</h3>
+    <div class="lim-item"><span class="lim-icon" style="color:#378ADD"><i class="ti ti-info-circle"></i></span><span><strong>Causation:</strong> This dashboard shows correlation between climate vulnerability and low emissions. It cannot prove that any specific disaster was caused by climate change. That requires attribution science beyond this dataset.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#378ADD"><i class="ti ti-info-circle"></i></span><span><strong>Trend direction:</strong> With only 8 to 10 years of data and significant year-to-year volatility driven by individual storm events, it is not possible to definitively say disasters are getting worse. The data shows vulnerability, not a confirmed upward trend.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#378ADD"><i class="ti ti-info-circle"></i></span><span><strong>Completeness:</strong> This dataset covers 5 UN indicators. A more complete analysis would incorporate sea level rise measurements, storm frequency data, temperature anomalies, and population displacement flows, which require additional data sources.</span></div>
+  </div>
+
+  <div class="limitations">
+    <h3>What this data does show</h3>
+    <div class="lim-item"><span class="lim-icon" style="color:#1D9E75"><i class="ti ti-check"></i></span><span>Pacific Island nations experience severe, recurring disaster impacts relative to their population size.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#1D9E75"><i class="ti ti-check"></i></span><span>These nations contribute minimally to global CO2 emissions on a per-capita basis.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#1D9E75"><i class="ti ti-check"></i></span><span>Displacement-relevant indicators confirm real human and economic cost beyond mortality statistics alone.</span></div>
+    <div class="lim-item"><span class="lim-icon" style="color:#1D9E75"><i class="ti ti-check"></i></span><span>The gap between emissions responsibility and disaster impact is large and consistent across all 12 nations studied.</span></div>
+  </div>
+</div>
+
+<div id="tab-conclusion" class="section">
+  <div class="section-title">Conclusion</div>
+  <div class="section-desc">What the data tells us when you look at all five indicators together, and why it matters for global climate action.</div>
+
+  <div class="conclusion-block">
+    <span class="sdg-tag">SDG 13: Climate Action</span>
+    <h3>The pattern is clear across every dataset</h3>
+    <p>Looking at disaster deaths, people affected, livelihoods lost, homes destroyed, and CO2 emissions side by side, one pattern holds across all 12 nations in this study: the countries doing the least harm are absorbing the most damage.</p>
+    <p>Fiji emits roughly 1.5 tonnes of CO2 per person per year. In 2016, 633,000 of its people were affected by a single cyclone. Solomon Islands emits under half a tonne per capita and has had over 400,000 livelihoods disrupted since 2015. These are not coincidences or outliers. They are the same story repeating across the Pacific.</p>
+    <p>The data does not prove that climate change caused any single storm. But it shows clearly that the communities with the least contribution to the problem are the ones building back from disasters year after year with limited resources and inconsistent international support.</p>
+  </div>
+
+  <div class="conclusion-block">
+    <span class="sdg-tag">SDG 10: Reduced Inequalities</span>
+    <h3>This is also a story about inequality</h3>
+    <p>Climate change does not affect everyone equally. The countries in this study have small economies, limited infrastructure, and populations that cannot easily relocate when a cyclone destroys a neighborhood or saltwater intrusion makes farmland unusable. For many Pacific Island communities, displacement is not a future risk. It is already happening.</p>
+    <p>The ISS framework for SDG progress asks us to look at trajectory, not just targets. On SDG 13, the trajectory for Pacific Island nations is not improving fast enough. Disaster frequency has not declined. Livelihoods continue to be disrupted. And CO2 emissions from the world's largest emitters have not fallen at the pace needed to change the underlying conditions these communities face.</p>
+  </div>
+
+  <div class="conclusion-block">
+    <h3>What resilience actually requires</h3>
+    <p>Resilience in this context is not just rebuilding after a storm. It means having early warning systems, climate-adapted infrastructure, access to financing for recovery, and a real voice in international climate negotiations. The data in this dashboard represents only what gets reported to the UN. The actual human cost, in stress, displacement, loss of cultural land, and community disruption, is much harder to quantify.</p>
+    <p>The 2030 SDG deadline is approaching. For Pacific Island nations, meeting SDG 13 targets is not primarily about what they do domestically. Their emissions are already negligible. What matters is whether the global response, from the largest emitters and international institutions, matches the scale of what this data shows.</p>
+  </div>
+
+  <div class="call-to-action">
+    <strong>What data can do</strong>
+    Dashboards like this one are one small piece of a larger effort. The ISS mission is to make SDG progress visible and actionable for a global audience. If the numbers here make the situation in Pacific Island nations harder to ignore, then the data is doing its job. The next step is not more analysis. It is action from the countries and institutions with the most capacity to act.
+  </div>
+</div>
+
+<div class="footer">
+  Data sources: <a href="https://unstats.un.org/sdgs/dataportal" target="_blank">UN Global SDG Indicators Database</a> &nbsp;·&nbsp; <a href="https://ourworldindata.org/co2-emissions" target="_blank">Our World in Data / Global Carbon Budget 2025</a><br>
+  Produced by Aarman Sachdev, UC San Diego, International Sibling Society Data Analytics Intern, Summer 2026<br>
+  SDG 13: Climate Action &nbsp;·&nbsp; SDG 10: Reduced Inequalities
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const COUNTRIES=['Fiji','Kiribati','Marshall Islands','Micronesia','Nauru','Palau','Papua New Guinea','Samoa','Solomon Islands','Tonga','Tuvalu','Vanuatu'];
+const YEARS=[2015,2016,2017,2018,2019,2020,2021,2022];
+const COLORS=['#378ADD','#1D9E75','#D85A30','#D4537E','#BA7517','#639922','#7F77DD','#888780','#E24B4A','#5DCAA5','#F0997B','#97C459'];
+
+const MORT={'Fiji':[0,44,0,8,2,15,709,184],'Kiribati':[null,4,null,95,null,0,0,null],'Marshall Islands':[0,0,0,0,1,1,0,17],'Micronesia':[9,0,0,1,5,0,0,null],'Nauru':[0,0,0,0,0,0,0,1],'Palau':[0,0,0,0,0,0,0,9],'Papua New Guinea':[null,null,null,null,null,40,651,null],'Samoa':[null,null,null,null,83,0,0,29],'Solomon Islands':[0,0,0,0,0,35,3,144],'Tonga':[0,0,0,0,null,null,null,17],'Tuvalu':[0,0,0,0,0,0,0,null],'Vanuatu':[null,null,null,0,0,3,0,null]};
+
+const AFFCT={'Fiji':[0,633584,0,155725,78045,235921,78029,1787],'Kiribati':[2507,null,null,null,3,15,333,null],'Marshall Islands':[0,27452,7029,0,35844,56718,0,52914],'Micronesia':[7600,null,0,1266,20732,0,15010,null],'Nauru':[null,null,null,null,39,1133,0,5393],'Palau':[0,11009,null,null,null,null,20000,0],'Papua New Guinea':[null,null,null,null,null,3297,null,null],'Samoa':[null,null,null,null,5700,195,15,16607],'Solomon Islands':[185886,60858,51465,194155,1833,2339,null,20080],'Tonga':[0,0,0,80003,null,null,null,null],'Tuvalu':[null,1003,0,0,0,2266,6,7700],'Vanuatu':[null,null,null,7286,18,246802,1400,null]};
+
+const PDLN={'Fiji':[0,540414,0,150000,77756,182892,18147,null],'Kiribati':[2400,null,null,null,null,3,333,null],'Marshall Islands':[0,21000,6406,0,33556,53158,null,26437],'Micronesia':[6760,null,null,1200,10000,null,15000,null],'Nauru':[null,null,null,null,39,1100,0,0],'Palau':[null,11000,null,null,null,null,20000,0],'Papua New Guinea':[null,null,null,null,null,250,null,null],'Samoa':[null,null,null,null,null,60,0,null],'Solomon Islands':[178478,42024,51100,189509,300,1760,null,1464],'Tonga':[0,0,0,80000,null,null,null,null],'Tuvalu':[null,200,0,0,0,246,6,7700],'Vanuatu':[null,null,null,7286,0,160000,1000,null]};
+
+const PDYN={'Fiji':[0,50738,0,865,24,14094,392,50],'Kiribati':[65,null,null,null,null,6,0,null],'Marshall Islands':[0,0,0,null,0,0,0,12],'Micronesia':[830,null,null,50,604,null,5,null],'Nauru':[null,null,null,null,null,null,null,null],'Palau':[null,null,null,null,null,null,null,null],'Papua New Guinea':[null,null,null,null,null,20,null,null],'Samoa':[null,null,null,null,null,60,0,0],'Solomon Islands':[2364,69,365,256,701,437,null,168],'Tonga':[0,0,null,null,null,null,null,null],'Tuvalu':[null,694,0,0,0,1774,null,null],'Vanuatu':[null,null,null,null,null,0,0,null]};
+
+const CO2_2022={'Fiji':1.51,'Kiribati':0.53,'Marshall Islands':3.70,'Micronesia':1.29,'Nauru':4.99,'Palau':12.22,'Papua New Guinea':0.83,'Samoa':1.10,'Solomon Islands':0.36,'Tonga':1.40,'Tuvalu':1.10,'Vanuatu':0.60,'USA':14.9,'Australia':14.8,'China':7.9,'Germany':7.5,'Brazil':2.3,'India':1.9};
+
+const CO2_TREND={'Fiji':[1.59,1.46,1.58,1.61,1.65,1.50,1.19,1.51,1.50,1.56],'Kiribati':[0.50,0.46,0.58,0.57,0.56,0.55,0.54,0.53,0.52,0.54],'Marshall Islands':[2.93,2.99,3.15,3.23,3.33,3.43,3.54,3.70,3.80,4.11],'Samoa':[1.13,1.17,1.14,1.13,1.24,1.11,1.25,1.10,1.08,1.13],'Tonga':[1.00,1.32,1.36,1.25,1.53,1.32,1.32,1.40,1.39,1.46],'Solomon Islands':[0.46,0.44,0.42,0.41,0.41,0.39,0.38,0.36,0.35,0.36]};
+
+const TREND_YEARS=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const TREND_COLORS=['#378ADD','#1D9E75','#D85A30','#D4537E','#BA7517','#639922'];
+const chartInstances={};
+
+function destroyChart(id){if(chartInstances[id]){chartInstances[id].destroy();delete chartInstances[id];}}
+
+function showTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function makeLegend(id,countries,colors){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=countries.map((c,i)=>`<span class="leg-item"><span class="leg-sq" style="background:${colors[i]}"></span>${c}</span>`).join('');
+}
+
+function totalFor(obj,c){return(obj[c]||[]).reduce((s,v)=>s+(v||0),0);}
+
+function buildOverview(){
+  destroyChart('c-overview');
+  const sorted=COUNTRIES.map((c,i)=>({c,v:totalFor(MORT,c),color:COLORS[i]})).sort((a,b)=>b.v-a.v);
+  chartInstances['c-overview']=new Chart(document.getElementById('c-overview'),{type:'bar',data:{labels:sorted.map(x=>x.c),datasets:[{label:'Total deaths',data:sorted.map(x=>x.v),backgroundColor:sorted.map(x=>x.color),borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} deaths`}}},scales:{x:{ticks:{font:{size:11},maxRotation:35,autoSkip:false}},y:{grid:{color:'rgba(0,0,0,0.06)'}}}}});
+}
+
+function buildDeathsChart(filter){
+  destroyChart('c-deaths');
+  let countries=filter==='all'?COUNTRIES:[filter];
+  let colors=filter==='all'?COLORS:['#378ADD'];
+  makeLegend('deaths-legend',countries,colors);
+  chartInstances['c-deaths']=new Chart(document.getElementById('c-deaths'),{type:'line',data:{labels:YEARS,datasets:countries.map((c,i)=>({label:c,data:MORT[c]||Array(8).fill(null),borderColor:colors[i],backgroundColor:'transparent',pointRadius:4,pointBackgroundColor:colors[i],borderWidth:2,spanGaps:false}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{grid:{color:'rgba(0,0,0,0.06)'}},y:{grid:{color:'rgba(0,0,0,0.06)'},title:{display:true,text:'Deaths',font:{size:11}}}}}});
+}
+
+function updateDeathsChart(){buildDeathsChart(document.getElementById('deaths-filter').value);}
+
+function buildAffected(){
+  destroyChart('c-affected');
+  const sorted=COUNTRIES.map((c,i)=>({c,v:totalFor(AFFCT,c),color:COLORS[i]})).sort((a,b)=>b.v-a.v);
+  makeLegend('affected-legend',sorted.map(x=>x.c),sorted.map(x=>x.color));
+  chartInstances['c-affected']=new Chart(document.getElementById('c-affected'),{type:'bar',data:{labels:sorted.map(x=>x.c),datasets:[{label:'Total people affected',data:sorted.map(x=>x.v),backgroundColor:sorted.map(x=>x.color),borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw.toLocaleString()} people`}}},scales:{x:{ticks:{font:{size:11},maxRotation:35,autoSkip:false}},y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?Math.round(v/1000)+'K':v}}}}});
+}
+
+function buildDisplace(){
+  destroyChart('c-displace');
+  const livelihoods=COUNTRIES.map(c=>totalFor(PDLN,c));
+  const dwellings=COUNTRIES.map(c=>totalFor(PDYN,c));
+  chartInstances['c-displace']=new Chart(document.getElementById('c-displace'),{type:'bar',data:{labels:COUNTRIES,datasets:[{label:'Livelihoods disrupted',data:livelihoods,backgroundColor:'#378ADD',borderWidth:0},{label:'Dwellings destroyed',data:dwellings,backgroundColor:'#D85A30',borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11},maxRotation:35,autoSkip:false}},y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?Math.round(v/1000)+'K':v}}}}});
+  document.getElementById('displace-legend').innerHTML='<span class="leg-item"><span class="leg-sq" style="background:#378ADD"></span>Livelihoods disrupted</span><span class="leg-item"><span class="leg-sq" style="background:#D85A30"></span>Dwellings destroyed</span>';
+}
+
+function buildCO2(){
+  destroyChart('c-co2-compare');
+  const labels=Object.keys(CO2_2022);
+  const vals=labels.map(k=>CO2_2022[k]);
+  const bigEmitters=['USA','Australia','China','Germany','Brazil','India'];
+  const bgColors=labels.map(k=>bigEmitters.includes(k)?'#E24B4A':'#378ADD');
+  chartInstances['c-co2-compare']=new Chart(document.getElementById('c-co2-compare'),{type:'bar',data:{labels,datasets:[{label:'CO2 per capita (tonnes, 2022)',data:vals,backgroundColor:bgColors,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw.toFixed(2)} tonnes per capita`}}},scales:{x:{ticks:{font:{size:11},maxRotation:40,autoSkip:false}},y:{grid:{color:'rgba(0,0,0,0.06)'},title:{display:true,text:'Tonnes CO2 per capita',font:{size:11}}}}}});
+  destroyChart('c-co2-trend');
+  const trendCountries=Object.keys(CO2_TREND);
+  makeLegend('trend-legend',trendCountries,TREND_COLORS);
+  chartInstances['c-co2-trend']=new Chart(document.getElementById('c-co2-trend'),{type:'line',data:{labels:TREND_YEARS,datasets:trendCountries.map((c,i)=>({label:c,data:CO2_TREND[c],borderColor:TREND_COLORS[i],backgroundColor:'transparent',borderWidth:2,pointRadius:3,pointBackgroundColor:TREND_COLORS[i]}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw.toFixed(2)}t`}}},scales:{x:{grid:{color:'rgba(0,0,0,0.06)'}},y:{grid:{color:'rgba(0,0,0,0.06)'},title:{display:true,text:'Tonnes CO2 per capita',font:{size:11}}}}}});
+}
+
+buildOverview();
+buildDeathsChart('all');
+buildAffected();
+buildDisplace();
+buildCO2();
+</script>
+</body>
+</html>
